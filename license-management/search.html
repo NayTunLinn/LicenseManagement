@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search & Filter - DriveSafe</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-id-card"></i>
+                    <span>DriveSafe</span>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="index.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="admin.html">
+                        <i class="fas fa-users"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="search.html">
+                        <i class="fas fa-search"></i>
+                        <span>Search & Filter</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="roles.html">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Roles & Permissions</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar large">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Search users, license numbers, emails...">
+                    <button class="search-btn" onclick="performSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="user-menu">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=007bff&color=fff" alt="Admin">
+                    </div>
+                    <span>Administrator</span>
+                </div>
+            </header>
+
+            <div class="dashboard">
+                <div class="page-header">
+                    <h1>Search & Filter</h1>
+                    <p>Find users and licenses with advanced filtering options</p>
+                </div>
+
+                <!-- Advanced Filters -->
+                <div class="filters-card">
+                    <div class="filters-header">
+                        <h3>Advanced Filters</h3>
+                        <button class="btn btn-text" onclick="clearAllFilters()">
+                            <i class="fas fa-times"></i>
+                            Clear All
+                        </button>
+                    </div>
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label>License Status</label>
+                            <div class="filter-chips">
+                                <button class="filter-chip active" data-filter="status" value="all">All</button>
+                                <button class="filter-chip" data-filter="status" value="active">Active</button>
+                                <button class="filter-chip" data-filter="status" value="expired">Expired</button>
+                                <button class="filter-chip" data-filter="status" value="expiring">Expiring Soon</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>License Class</label>
+                            <div class="filter-chips">
+                                <button class="filter-chip active" data-filter="class" value="all">All Classes</button>
+                                <button class="filter-chip" data-filter="class" value="A">Class A</button>
+                                <button class="filter-chip" data-filter="class" value="B">Class B</button>
+                                <button class="filter-chip" data-filter="class" value="C">Class C</button>
+                                <button class="filter-chip" data-filter="class" value="M">Class M</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Expiry Date Range</label>
+                            <div class="date-range">
+                                <input type="date" id="startDate" placeholder="From">
+                                <span class="date-separator">to</span>
+                                <input type="date" id="endDate" placeholder="To">
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Sort By</label>
+                            <select id="sortBy" class="filter-select">
+                                <option value="name">Name (A-Z)</option>
+                                <option value="name_desc">Name (Z-A)</option>
+                                <option value="expiry">Expiry Date (Soonest)</option>
+                                <option value="expiry_desc">Expiry Date (Latest)</option>
+                                <option value="issue">Issue Date (Newest)</option>
+                                <option value="issue_desc">Issue Date (Oldest)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Header -->
+                <div class="results-header">
+                    <div class="results-info">
+                        <h3>Search Results</h3>
+                        <span id="resultsCount" class="results-count">0 users found</span>
+                    </div>
+                    <div class="results-actions">
+                        <button class="btn btn-icon" onclick="exportResults()" title="Export Results">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="btn btn-icon" onclick="toggleView()" title="Toggle View">
+                            <i class="fas fa-th" id="viewToggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Grid/Table -->
+                <div class="results-container">
+                    <!-- Grid View -->
+                    <div id="gridView" class="users-grid">
+                        <!-- Dynamic grid content -->
+                    </div>
+
+                    <!-- Table View -->
+                    <div id="tableView" class="table-container hidden">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Contact</th>
+                                        <th>License Number</th>
+                                        <th>Class</th>
+                                        <th>Issue Date</th>
+                                        <th>Expiry Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="searchTableBody">
+                                    <!-- Dynamic table content -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="empty-state hidden">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <h3>Searching...</h3>
+                    <p>Please wait while we find matching records</p>
+                </div>
+
+                <!-- No Results State -->
+                <div id="noResultsState" class="empty-state hidden">
+                    <i class="fas fa-search"></i>
+                    <h3>No Results Found</h3>
+                    <p>Try adjusting your search criteria or filters</p>
+                    <button class="btn btn-primary" onclick="clearAllFilters()">
+                        <i class="fas fa-times"></i>
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/search.js"></script>
+</body>
+
+</html>
