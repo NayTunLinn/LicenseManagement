@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,6 +8,7 @@
     <title>User Management - DriveSafe</title>
     <link rel="stylesheet" href="css/style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -51,12 +53,11 @@
         <main class="main-content">
             <header class="top-bar">
                 <div class="search-bar">
-                    <i class="fas fa-search"></i>
                     <input type="text" id="userSearch" placeholder="Search users...">
                 </div>
                 <div class="user-menu">
                     <div class="user-avatar">
-                        <img src="https://ui-avatars.com/api/?name=Admin&background=007bff&color=fff" alt="Admin">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=6a5acd&color=fff" alt="Admin">
                     </div>
                     <span>Administrator</span>
                 </div>
@@ -65,22 +66,30 @@
             <div class="dashboard">
                 <div class="page-header">
                     <h1>User Management</h1>
-                    <p>Manage users and their driver license information</p>
                 </div>
 
                 <!-- Quick Stats -->
                 <div class="quick-stats">
                     <div class="stat-pill">
                         <i class="fas fa-users"></i>
-                        <span id="totalUsersCount">0 Users</span>
+                        <div>
+                            <span id="totalUsersCount">0</span>
+                            <p>Total Users</p>
+                        </div>
                     </div>
                     <div class="stat-pill">
                         <i class="fas fa-id-card"></i>
-                        <span id="activeLicensesCount">0 Active Licenses</span>
+                        <div>
+                            <span id="activeLicensesCount">0</span>
+                            <p>Active Licenses</p>
+                        </div>
                     </div>
                     <div class="stat-pill">
                         <i class="fas fa-clock"></i>
-                        <span id="expiringSoonCount">0 Expiring Soon</span>
+                        <div>
+                            <span id="expiringSoonCount">0</span>
+                            <p>Expiring Soon</p>
+                        </div>
                     </div>
                 </div>
 
@@ -97,52 +106,26 @@
                             <option value="expired">Expired</option>
                             <option value="pending">Pending</option>
                         </select>
-                        <button class="btn btn-icon" onclick="exportData()" title="Export Data">
-                            <i class="fas fa-download"></i>
-                        </button>
-                        <button class="btn btn-icon" onclick="refreshData()" title="Refresh">
-                            <i class="fas fa-sync-alt"></i>
-                        </button>
                     </div>
                 </div>
 
                 <!-- Users Table -->
                 <div class="table-container">
-                    <div class="table-responsive">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>
-                                        <div class="table-header">
-                                            <span>User</span>
-                                            <button class="sort-btn" data-sort="name">
-                                                <i class="fas fa-sort"></i>
-                                            </button>
-                                        </div>
-                                    </th>
-                                    <th>Contact</th>
-                                    <th>License Number</th>
-                                    <th>Expiry Date</th>
-                                    <th>Status</th>
-                                    <th class="text-center">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="usersTableBody">
-                                <!-- Dynamic content -->
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- Empty State -->
-                    <div id="emptyState" class="empty-state hidden">
-                        <i class="fas fa-users-slash"></i>
-                        <h3>No Users Found</h3>
-                        <p>Get started by adding your first user to the system.</p>
-                        <button class="btn btn-primary" onclick="openUserModal()">
-                            <i class="fas fa-user-plus"></i>
-                            Add First User
-                        </button>
-                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Contact</th>
+                                <th>License Number</th>
+                                <th>Expiry Date</th>
+                                <th>Status</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
                 </div>
 
                 <!-- Pagination -->
@@ -155,156 +138,40 @@
 
     <!-- User Modal -->
     <div id="userModal" class="modal">
-        <div class="modal-content large">
+        <div class="modal-content">
             <div class="modal-header">
                 <h3 id="userModalTitle">Add New User</h3>
-                <button class="modal-close" onclick="closeUserModal()">
-                    <i class="fas fa-times"></i>
-                </button>
+                <button class="modal-close" onclick="closeUserModal()">&times;</button>
             </div>
             <form id="userForm" class="modal-body">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="userName">Full Name *</label>
-                        <input type="text" id="userName" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="userEmail">Email Address *</label>
-                        <input type="email" id="userEmail" required>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="userPhone">Phone Number *</label>
-                        <input type="tel" id="userPhone" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="userDob">Date of Birth</label>
-                        <input type="date" id="userDob">
-                    </div>
-                </div>
-
                 <div class="form-group">
-                    <label for="userAddress">Address</label>
-                    <textarea id="userAddress" rows="2" placeholder="Enter full address..."></textarea>
+                    <label for="userName">Full Name</label>
+                    <input type="text" id="userName" required>
                 </div>
-
-                <!-- License Information -->
-                <div class="section-divider">
-                    <span>License Information</span>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="licenseNumber">License Number *</label>
-                        <input type="text" id="licenseNumber" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="licenseClass">License Class</label>
-                        <select id="licenseClass">
-                            <option value="A">Class A</option>
-                            <option value="B" selected>Class B</option>
-                            <option value="C">Class C</option>
-                            <option value="M">Class M</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="issueDate">Issue Date</label>
-                        <input type="date" id="issueDate">
-                    </div>
-                    <div class="form-group">
-                        <label for="expiryDate">Expiry Date *</label>
-                        <input type="date" id="expiryDate" required>
-                    </div>
-                </div>
-
                 <div class="form-group">
-                    <label for="restrictions">Restrictions</label>
-                    <input type="text" id="restrictions" placeholder="e.g., Glasses required, Automatic only...">
+                    <label for="userEmail">Email Address</label>
+                    <input type="email" id="userEmail" required>
                 </div>
-
+                <div class="form-group">
+                    <label for="userPhone">Phone Number</label>
+                    <input type="tel" id="userPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="licenseNumber">License Number</label>
+                    <input type="text" id="licenseNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="expiryDate">Expiry Date</label>
+                    <input type="date" id="expiryDate" required>
+                </div>
                 <div class="form-group">
                     <label for="userRole">User Role</label>
-                    <select id="userRole">
-                        <!-- Dynamic roles -->
-                    </select>
+                    <select id="userRole"></select>
                 </div>
             </form>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" onclick="closeUserModal()">Cancel</button>
-                <button type="submit" form="userForm" class="btn btn-primary">
-                    <i class="fas fa-save"></i>
-                    Save User
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- License Modal -->
-    <div id="licenseModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Manage License</h3>
-                <button class="modal-close" onclick="closeLicenseModal()">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <form id="licenseForm" class="modal-body">
-                <input type="hidden" id="licenseUserId">
-                <div class="form-group">
-                    <label for="editLicenseNumber">License Number *</label>
-                    <input type="text" id="editLicenseNumber" required>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="editLicenseClass">License Class</label>
-                        <select id="editLicenseClass">
-                            <option value="A">Class A</option>
-                            <option value="B">Class B</option>
-                            <option value="C">Class C</option>
-                            <option value="M">Class M</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="editExpiryDate">Expiry Date *</label>
-                        <input type="date" id="editExpiryDate" required>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="editRestrictions">Restrictions</label>
-                    <input type="text" id="editRestrictions">
-                </div>
-            </form>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" onclick="closeLicenseModal()">Cancel</button>
-                <button type="submit" form="licenseForm" class="btn btn-primary">Save License</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Delete Confirmation Modal -->
-    <div id="deleteModal" class="modal">
-        <div class="modal-content confirm-modal">
-            <div class="modal-header">
-                <h3>Confirm Delete</h3>
-            </div>
-            <div class="modal-body">
-                <div class="delete-warning">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <p>Are you sure you want to delete this user? This action cannot be undone and will remove all
-                        associated license information.</p>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
-                <button type="button" class="btn btn-danger" id="confirmDelete">
-                    <i class="fas fa-trash"></i>
-                    Delete User
-                </button>
+                <button type="submit" form="userForm" class="btn btn-primary">Save User</button>
             </div>
         </div>
     </div>
